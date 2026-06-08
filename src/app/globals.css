@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Khushi's — dark editorial design system (Qitchen-aligned)
+   Charcoal + cream, Forum display, Satoshi UI. Burnt orange as a
+   sparing accent only. Khushi's brand kept as accent tokens.
+   ------------------------------------------------------------------ */
+@theme {
+  /* Ground & surfaces */
+  --color-ink: #0a0b0a;          /* near-black ground (the gutter) */
+  --color-panel: #121311;        /* card surface */
+  --color-panel-2: #181917;      /* lifted card */
+  --color-panel-3: #1f201d;      /* hover / input */
+  --color-line: rgba(239, 231, 210, 0.10); /* hairline border */
+  --color-line-strong: rgba(239, 231, 210, 0.18);
+
+  /* Type */
+  --color-cream: #efe7d2;         /* primary text / display */
+  --color-cream-dim: rgba(239, 231, 210, 0.62); /* body */
+  --color-cream-faint: rgba(239, 231, 210, 0.40); /* captions */
+
+  /* Khushi's brand accents (used sparingly) */
+  --color-orange: #b56334;
+  --color-cta: #ae633f;
+  --color-tan: #c8a47a;
+  --color-navy: #101e49;
+
+  /* Type families */
+  --font-display: var(--font-forum), "Times New Roman", serif;
+  --font-body: var(--font-satoshi), "Inter", system-ui, sans-serif;
+
+  --ease-warm: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --radius-card: 22px;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-ink);
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-cream);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cream);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Forum is a single-weight Roman serif — display headings */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+}
+
+/* Tiny tracked uppercase label — the Satoshi voice */
+.label {
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--color-cream-dim);
+}
+
+/* The diamond ornament divider (centred, with hairlines) */
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--color-cream-faint);
+}
+.ornament::before,
+.ornament::after {
+  content: "";
+  height: 1px;
+  width: clamp(28px, 8vw, 80px);
+  background: currentColor;
+  opacity: 0.5;
+}
+.ornament .diamond {
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: var(--color-orange);
+  flex: none;
+}
+
+/* Card */
+.card {
+  background: var(--color-panel);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+}
+
+/* Page gutter container */
+.shell {
+  width: 100%;
+  max-width: 1400px;
+  margin-inline: auto;
+  padding-inline: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+/* Slow Ken-Burns drift for hero imagery */
+@keyframes kenburns {
+  0% { transform: scale(1.05); }
+  100% { transform: scale(1.13); }
+}
+.kenburns { animation: kenburns 30s var(--ease-warm) infinite alternate; }
+
+/* Grain/texture overlay helper for the moody stone look */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(0,0,0,0.5) 1px, transparent 1px);
+  background-size: 3px 3px;
+  opacity: 0.12;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
